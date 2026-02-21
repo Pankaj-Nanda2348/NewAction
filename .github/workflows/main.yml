@@ -1,0 +1,24 @@
+name: Cache Example Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Cache dependencies
+      id: prime-cache-ad0140f
+      uses: actions/cache@v4
+      with:
+        path: ~/.npm       # or your dependency folder, e.g., node_modules, .m2, vendor, etc.
+        key: cache-ad0140f
+
+    - name: Show cache result
+      run: echo "Cache hit? ${{ steps.prime-cache-ad0140f.outputs.cache-hit }}"
